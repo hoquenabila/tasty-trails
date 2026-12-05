@@ -1,0 +1,37 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8081:80"
+    environment:
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_NAME: tasty_trails
+      DB_USER: tastytrails
+      DB_PASS: tastytrails_pass
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - uploads:/var/www/html/tasty_trails/uploads
+
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: tasty_trails
+      MYSQL_USER: tastytrails
+      MYSQL_PASSWORD: tastytrails_pass
+      MYSQL_ROOT_PASSWORD: root_pass
+    volumes:
+      - dbdata:/var/lib/mysql
+      # Runs once, the first time the database volume is created
+      - ./config/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot_pass"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  dbdata:
+  uploads:

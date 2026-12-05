@@ -1,0 +1,14 @@
+# Machine-specific settings
+config/database.local.php
+
+# User uploads (keep the folders)
+uploads/menu/*
+uploads/profiles/*
+!uploads/menu/.gitkeep
+!uploads/profiles/.gitkeep
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

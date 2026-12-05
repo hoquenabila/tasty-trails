@@ -1,0 +1,7 @@
+<?php
+// Copy this file to database.local.php and edit it for your own machine or hosting account.
+define('DB_HOST', '127.0.0.1');
+define('DB_PORT', '3306');   // some XAMPP installs use 4306
+define('DB_NAME', 'tasty_trails');
+define('DB_USER', 'root');
+define('DB_PASS', '');

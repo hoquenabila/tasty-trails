@@ -1,0 +1,7 @@
+.git
+.gitignore
+README.md
+docker-compose.yml
+config/database.local.php
+uploads/menu/*
+uploads/profiles/*
